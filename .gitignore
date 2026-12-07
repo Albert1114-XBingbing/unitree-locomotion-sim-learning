@@ -1,0 +1,73 @@
+# ============================================================
+# simulation 工作区 .gitignore
+# 原则：只入库"能看懂、能复现、能重建"的东西（文档/脚本/配置/精选成果）
+# 虚拟环境、上游仓库、原始数据、缓存 —— 一律忽略
+# 当前工作区约 45 G，入库后应 < 5 MB
+# ============================================================
+
+# ── 1. Isaac Lab 环境（36 G）──────────────────────────────
+# 上游仓库本体 + .venv（25 G）：用 uv sync 可重建，绝不入库
+/isaaclab/isaaclab/
+# uv 托管的 Python、包缓存、临时目录、运行日志
+/isaaclab/.python/
+/isaaclab/.cache/
+/isaaclab/.tmp/
+/isaaclab/.venv/
+/isaaclab/logs/
+# 注意：activate.sh / install.sh / scripts/ / README.md / .vscode/ 是保留的
+
+# ── 2. mjlab 环境（9.6 G）────────────────────────────────
+# conda 环境与 conda 本体
+/mjlab/envs/
+/mjlab/miniconda3/
+# warp 内核缓存
+/mjlab/tmp/
+/mjlab/logs/
+# 三个上游 git 仓库（各自独立管理，改动用 patch 记录，见 docs/github-使用说明.md 7.5）
+/mjlab/repos/
+# 动捕原始数据（LAFAN1 的 bvh/npz/mp4，489 M，可从上游重新获取）
+/mjlab/data/
+# 注意：scripts/ docs/ README.md 是保留的（最值钱的部分）
+
+# ── 3. models/ 只有软链接 + 索引 ─────────────────────────
+# 软链接指向被忽略的 repos/，别人 clone 下来是断链，只保留说明文档
+/models/*
+!/models/README.md
+
+# ── 4. 通用产物（任何目录下一律忽略）──────────────────────
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ── 5. 临时文件与系统杂项 ────────────────────────────────
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.cache/
+.tmp/
+tmp/
+
+# ── 6. 大体积科研数据（results/ 下如需放行，用 ! 规则，见文末）──
+*.stl
+*.obj
+*.usd
+*.usda
+*.usdz
+*.bvh
+*.npz
+*.npy
+*.h5
+*.pkl
+*.onnx
+
+# ── 7. results/ 是成果归档区：整体保留，只挡明显的大件 ──────
+# 权重与视频走 Git LFS（见 .gitattributes），但单文件仍建议 < 50 MB
+# 超过 100 MB 的请改传 GitHub Release，不要进 git
+!results/
+!results/**

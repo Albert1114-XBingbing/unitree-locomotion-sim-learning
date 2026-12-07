@@ -1,0 +1,39 @@
+{
+  // 多根工作区：三个根目录各自独立，models 只是一层软链索引（见 models/README.md）。
+  // 子目录的 .vscode/settings.json 会各自生效，所以两套解释器/排除规则能同时起作用。
+  "folders": [
+    { "name": "models", "path": "models" },
+    { "name": "mjlab", "path": "mjlab" },
+    { "name": "isaaclab", "path": "isaaclab" }
+  ],
+  "settings": {
+    "window.title": "${dirty}${activeFolderMedium}${separator}${appName}",
+
+    // XML/MJCF 预览时允许拉取外部资源（原文件在 models 软链目标里的 .vscode 中，
+    // 这里统一到工作区级别，避免在仓库目录里留下零散配置）
+    "xml.downloadExternalResources.enabled": true,
+
+    // 运行时目录：全局隐藏，避免侧边栏和搜索结果被 29 G 的环境目录淹没
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/*.egg-info": true,
+      "**/.cache": true,
+      "**/.python": true,
+      "**/.tmp": true
+    },
+    "search.exclude": {
+      "**/.cache/**": true,
+      "**/.python/**": true,
+      "**/.tmp/**": true,
+      "**/envs/**": true,
+      "**/miniconda3/**": true
+    },
+    "files.watcherExclude": {
+      "**/.cache/**": true,
+      "**/.python/**": true,
+      "**/.tmp/**": true,
+      "**/envs/**": true,
+      "**/miniconda3/**": true
+    }
+  }
+}

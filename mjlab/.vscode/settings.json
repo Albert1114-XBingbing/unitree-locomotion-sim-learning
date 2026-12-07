@@ -1,0 +1,54 @@
+{
+  // ── Python 解释器：mjlab312 conda 环境（新位置）──
+  "python.defaultInterpreterPath": "/home/xuchaohui/桌面/simulation/mjlab/envs/mjlab312/bin/python",
+  "python.terminal.activateEnvironment": true,
+
+  // src 布局的 editable 包，显式加上让 Pylance 能跳转 tasks/
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/repos/unitree_rl_mjlab/src"
+  ],
+  "python.analysis.exclude": [
+    "**/miniconda3/**",
+    "**/envs/**",
+    "**/.venv/**",
+    "**/logs/**",
+    "**/tmp/**"
+  ],
+
+  // ── 只在大目录上关索引，仓库代码保持可搜索 ──
+  "files.watcherExclude": {
+    "**/miniconda3/**": true,
+    "**/envs/**": true,
+    "**/logs/**": true,
+    "**/tmp/**": true,
+    "**/.cache/**": true
+  },
+  "search.exclude": {
+    "**/miniconda3/**": true,
+    "**/envs/**": true,
+    "**/logs/**": true,
+    "**/*.npz": true,
+    "**/*.pt": true,
+    "**/*.onnx": true
+  },
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.egg-info": true
+  },
+
+  // ── 格式化：Ruff 一套顶 black+isort+flake8 ──
+  "editor.formatOnSave": true,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+
+  "jupyter.notebookFileRoot": "${workspaceFolder}",
+  "files.associations": {
+    "*.mjcf": "xml",
+    "*.urdf": "xml",
+    "*.xacro": "xml"
+  }
+}

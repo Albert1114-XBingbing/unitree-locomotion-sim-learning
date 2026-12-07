@@ -1,0 +1,30 @@
+# ============================================================
+# .gitattributes —— 换行符与 Git LFS 规则
+# ============================================================
+
+# 默认按文本处理，仓库内统一 LF（跨 Windows/macOS 协作不出现满屏 diff）
+* text=auto eol=lf
+
+# 明确脚本与文档用 LF，防止在 Windows 上编辑后 CRLF 化导致 shell 脚本跑不动
+*.sh    text eol=lf
+*.md    text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+*.py    text eol=lf
+*.csv   text eol=lf
+
+# ── Git LFS：大二进制走 LFS 通道 ───────────────────────────
+# 策略权重（rsl_rl 的 model_*.pt 通常 5~30 MB）
+*.pt    filter=lfs diff=lfs merge=lfs -text
+*.pth   filter=lfs diff=lfs merge=lfs -text
+*.ckpt  filter=lfs diff=lfs merge=lfs -text
+*.jit   filter=lfs diff=lfs merge=lfs -text
+# 演示视频
+*.mp4   filter=lfs diff=lfs merge=lfs -text
+*.webm  filter=lfs diff=lfs merge=lfs -text
+*.gif   filter=lfs diff=lfs merge=lfs -text
+# 导出模型
+*.onnx  filter=lfs diff=lfs merge=lfs -text
+*.engine filter=lfs diff=lfs merge=lfs -text
+# 大数组（一般不建议入库，确需归档时由 LFS 兜住）
+*.npz   filter=lfs diff=lfs merge=lfs -text

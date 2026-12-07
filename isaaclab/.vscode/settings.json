@@ -1,0 +1,68 @@
+{
+  // ── Python 解释器：uv 建的 venv（新位置，已从旧基础解释器改指过来）──
+  "python.defaultInterpreterPath": "/home/xuchaohui/桌面/simulation/isaaclab/isaaclab/.venv/bin/python",
+  "python.terminal.activateEnvironment": true,
+
+  // 集成终端里直接跑脚本时的 Isaac Sim 必需变量（等价于 activate.sh 的那几行）
+  "terminal.integrated.env.linux": {
+    "OMNI_KIT_ACCEPT_EULA": "YES",
+    "ISAACLAB_PATH": "/home/xuchaohui/桌面/simulation/isaaclab/isaaclab",
+    "ISAACLAB_WORKSPACE": "/home/xuchaohui/桌面/simulation/isaaclab",
+    // 混合显卡笔记本：强制 Isaac Sim 走 RTX 5060，别绑到 Intel 核显
+    "__NV_PRIME_RENDER_OFFLOAD": "1",
+    "__GLX_VENDOR_LIBRARY_NAME": "nvidia",
+    "__VK_LAYER_NV_optimus": "NVIDIA_only"
+  },
+
+  // ── 29G 的工区，索引/监视必须排除大目录，否则 Pylance 和文件监视都吃不消 ──
+  "python.analysis.exclude": [
+    "**/.venv/**",
+    "**/.python/**",
+    "**/.cache/**",
+    "**/.tmp/**",
+    "**/logs/**",
+    "**/isaacsim/**",
+    "**/exts/**",
+    "**/kit/**"
+  ],
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/.python/**": true,
+    "**/.cache/**": true,
+    "**/.tmp/**": true,
+    "**/logs/**": true,
+    "**/isaacsim/**": true,
+    "**/exts/**": true
+  },
+  "search.exclude": {
+    "**/.venv/**": true,
+    "**/.python/**": true,
+    "**/.cache/**": true,
+    "**/logs/**": true,
+    "**/isaacsim/**": true,
+    "**/exts/**": true,
+    "**/*.usd": true,
+    "**/*.usda": true
+  },
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.egg-info": true
+  },
+
+  // ── 格式化 ──
+  "editor.formatOnSave": true,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+
+  "jupyter.notebookFileRoot": "${workspaceFolder}",
+  "files.associations": {
+    "*.urdf": "xml",
+    "*.xacro": "xml",
+    "*.mjcf": "xml",
+    "*.usda": "json"
+  }
+}
